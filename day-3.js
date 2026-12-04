@@ -19,27 +19,77 @@ function main(input) {
   }
 
   let t = 0;
-  let findSquare = (r, c) => {
-    for (let j = c + 1; j < m; j++) {
-      if (input[r][j] !== "#") continue;
-      let pC = [r, j];
+  let findSquareAdj = (r, c) => {
+    for (let i = r; i < n; i++) {
+      for (let j = c + 1; j < m; j++) {
+        if (input[i][j] !== "#") continue;
+        let pC = [i, j];
 
-      const width = pC[1] - c;
+        let dR = pC[0] - r;
+        let dC = pC[1] - c;
 
-      const pB = [r + width, c];
-      const pD = [r + width, width + c];
+        const pB = [r + dC, c - dR];
 
-      if (sett.has(getCord(pB[0], pB[1])) && sett.has(getCord(pD[0], pD[1])))
-        t++;
+        const pD = [pB[0] + dR, pB[1] + dC];
+
+        if (sett.has(getCord(pB[0], pB[1])) && sett.has(getCord(pD[0], pD[1])))
+          t++;
+      }
     }
   };
   for (const cord of sett) {
-    findSquare(...cord.split(",").map(Number));
+    findSquareAdj(...cord.split(",").map(Number));
   }
   console.log(t);
 }
 
-const t = ["#...#", ".....", ".....", ".....", "#...#"];
-const data = await getInput(3);
-console.log(data);
-main(data.trim().split("\n").map((e) => e.split("")));
+const testCases = [
+  {
+    input: [
+      ["#", ".", ".", ".", "#"],
+      [".", ".", ".", ".", "."],
+      [".", ".", ".", ".", "."],
+      [".", ".", ".", ".", "."],
+      ["#", ".", ".", ".", "#"],
+    ],
+    expected: 1,
+  },
+  {
+    input: [
+      [".", "#", ".", ".", "."],
+      [".", ".", ".", ".", "#"],
+      [".", ".", ".", ".", "."],
+      ["#", ".", ".", ".", "."],
+      [".", ".", ".", "#", "."],
+    ],
+    expected: 1,
+  },
+  {
+    input: [
+      [".", ".", "#", ".", "."],
+      [".", ".", ".", ".", "."],
+      ["#", ".", ".", ".", "#"],
+      [".", ".", ".", ".", "."],
+      [".", ".", "#", ".", "."],
+    ],
+    expected: 1,
+  },
+  {
+    input: [
+      [".", ".", ".", ".", "#", ".", "."],
+      [".", ".", ".", ".", ".", ".", "."],
+      ["#", ".", ".", ".", ".", ".", "."],
+      [".", ".", ".", ".", ".", ".", "."],
+      [".", ".", ".", ".", ".", ".", "#"],
+      [".", ".", ".", ".", ".", ".", "."],
+      [".", ".", "#", ".", ".", ".", "."],
+    ],
+    expected: 1,
+  },
+];
+const data = (await getInput(3))
+  .trim()
+  .split("\n")
+  .map((e) => e.split(""));
+// testCases.forEach((t) => main(t.input));
+main(data);
