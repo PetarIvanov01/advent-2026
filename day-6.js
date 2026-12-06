@@ -1,0 +1,105 @@
+import { getInput } from "./get-input.js";
+
+function main(input) {
+  const adj = [];
+
+  for (const [vertex, neighbours] of input) {
+    adj[vertex] ??= new Set();
+
+    for (const nb of neighbours) {
+      adj[nb] ??= new Set();
+
+      adj[vertex].add(nb);
+      adj[nb].add(vertex);
+    }
+  }
+
+  const corners = [];
+  adj.forEach((nbs, v) => {
+    if (nbs.size === 2) {
+      corners.push(v);
+    }
+  });
+
+  const cornerDistances = [];
+  for (const c of corners) {
+    cornerDistances.push(bfs(c));
+  }
+
+  // Calculate the shortest distance from the given corner
+  // to every vertex in the graph.
+  function bfs(node) {
+    const queue = [node];
+    const distances = new Array(adj.length).fill(-1);
+
+    distances[node] = 0;
+
+    while (queue.length !== 0) {
+      const v = queue.shift();
+      for (const nb of adj[v]) {
+        // Continue becasue we already have the shortest distance
+        if (distances[nb] !== -1) continue;
+
+        distances[nb] = distances[v] + 1;
+        queue.push(nb);
+      }
+    }
+    return distances;
+  }
+
+  let center = -1;
+  let minDistance = Infinity;
+
+  adj.forEach((_, vertex) => {
+    const distances = cornerDistances.map((r) => r[vertex]);
+    const maxDistance = Math.max(...distances);
+
+    if (maxDistance < minDistance) {
+      minDistance = maxDistance;
+      center = vertex;
+      console.log(`MinDistance changed: ${minDistance}`);
+    }
+
+    console.log(
+      `For vertex: ${vertex}: from distances ${distances}, the maxDistance is ${maxDistance}`,
+    );
+  });
+
+  console.log(center);
+}
+
+// const data = (await getInput(6))
+//   .trim()
+//   .split("\n")
+//   .map((e) => {
+//     const [x, rest] = e.split("-");
+//     return [x, [...rest.split(",")]];
+//   });
+
+const testD = [
+  [7, [8]],
+  [6, [9, 8]], // Here
+  [1, [4, 6]], // Here
+  [5, [7, 6, 2]], // Here
+  [9, [2, 4]],
+  [3, [1]],
+  [8, [3]],
+];
+/*
+  1 -> 3, 4, 6
+  2 -> 5, 9
+  3 -> 1, 8
+  4 -> 1, 9
+  5 -> 2, 6, 7
+  6 -> 1, 5, 8, 9
+  7 -> 5, 8
+  8 -> 3, 6, 7
+  9 -> 2, 4, 6
+*/
+
+// 4--9--2
+// |  |  |
+// 1--6--5
+// |  |  |
+// 3--8--7
+main(testD);
