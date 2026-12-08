@@ -57,24 +57,38 @@ function main(input) {
     if (maxDistance < minDistance) {
       minDistance = maxDistance;
       center = vertex;
-      console.log(`MinDistance changed: ${minDistance}`);
     }
-
-    console.log(
-      `For vertex: ${vertex}: from distances ${distances}, the maxDistance is ${maxDistance}`,
-    );
   });
 
-  console.log(center);
+  const p1 = [47, 30];
+  const p2 = [29, 59];
+  // const p3 = [56, 35];
+
+  const dx = p2[0] - p1[0];
+  const dy = p2[1] - p1[1];
+
+  const wanted = 2026;
+
+  const topLeft = cornerDistances.find((d) => d[2] - d[1] === dx + dy);
+  const topRight = cornerDistances.find((d) => d[2] - d[1] === -dx + dy);
+
+  const dL = topLeft[wanted] - topLeft[1];
+  const dR = topRight[wanted] - topRight[1];
+
+  const offsetX = (dL - dR) / 2;
+  const offsetY = (dL + dR) / 2;
+
+  const result = [p1[0] + offsetX, p1[1] + offsetY];
+  console.log(result);
 }
 
-// const data = (await getInput(6))
-//   .trim()
-//   .split("\n")
-//   .map((e) => {
-//     const [x, rest] = e.split("-");
-//     return [x, [...rest.split(",")]];
-//   });
+const data = (await getInput(6))
+  .trim()
+  .split("\n")
+  .map((e) => {
+    const [x, rest] = e.split("-");
+    return [Number(x), rest.split(",").map(Number)];
+  });
 
 const testD = [
   [7, [8]],
@@ -85,6 +99,8 @@ const testD = [
   [3, [1]],
   [8, [3]],
 ];
+
+main(data);
 /*
   1 -> 3, 4, 6
   2 -> 5, 9
@@ -102,4 +118,7 @@ const testD = [
 // 1--6--5
 // |  |  |
 // 3--8--7
-main(testD);
+//
+//
+//
+//
