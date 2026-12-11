@@ -60,35 +60,48 @@ function main(input) {
     }
   });
 
-  const p1 = [47, 30];
-  const p2 = [29, 59];
+  // console.log(adj);
+  console.log("----");
+  for (let i = 0; i < corners.length; i++) {
+    console.log(
+      `Corner ${corners[i]} -> distances: ${cornerDistances[i].join(", ")}`,
+    );
+  }
+  console.log("----");
+  // From here starts part 2
+
+  const p1 = [1, 0];
+  const p2 = [0, 2];
+
+  // const p1 = [47, 30];
+  // const p2 = [29, 59];
   // const p3 = [56, 35];
 
   const dx = p2[0] - p1[0];
   const dy = p2[1] - p1[1];
 
-  const wanted = 2026;
+  console.log(dx, dy);
+  const wanted = 6;
 
   const topLeft = cornerDistances.find((d) => d[2] - d[1] === dx + dy);
   const topRight = cornerDistances.find((d) => d[2] - d[1] === -dx + dy);
 
-  const dL = topLeft[wanted] - topLeft[1];
-  const dR = topRight[wanted] - topRight[1];
+  const leftDistanceChange = topLeft[wanted] - topLeft[1];
+  const rightDistanceChange = topRight[wanted] - topRight[1];
 
-  const offsetX = (dL - dR) / 2;
-  const offsetY = (dL + dR) / 2;
+  const offsetX = (leftDistanceChange - rightDistanceChange) / 2;
+  const offsetY = (leftDistanceChange + rightDistanceChange) / 2;
 
   const result = [p1[0] + offsetX, p1[1] + offsetY];
-  console.log(result);
 }
 
-const data = (await getInput(6))
-  .trim()
-  .split("\n")
-  .map((e) => {
-    const [x, rest] = e.split("-");
-    return [Number(x), rest.split(",").map(Number)];
-  });
+// const data = (await getInput(6))
+//   .trim()
+//   .split("\n")
+//   .map((e) => {
+//     const [x, rest] = e.split("-");
+//     return [Number(x), rest.split(",").map(Number)];
+//   });
 
 const testD = [
   [7, [8]],
@@ -100,7 +113,8 @@ const testD = [
   [8, [3]],
 ];
 
-main(data);
+main(testD);
+
 /*
   1 -> 3, 4, 6
   2 -> 5, 9
